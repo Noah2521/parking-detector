@@ -1,7 +1,7 @@
 import os
 import time
 
-from flask import Flask, jsonify, request, abort
+from flask import Flask, jsonify, request, abort, render_template
 
 NUM_SPOTS = 5
 STALE_AFTER = 300
@@ -45,7 +45,19 @@ def update_spot(spot_id):
 
 @app.get("/")
 def index():
-    return app.send_static_file("index.html")
+    now = time.time()
+    student_count = 0
+    for i in range(NUM_SPOTS):
+            s = spots.get(i)
+            if s is None or now - s["updated_at"] > STALE_AFTER:
+                status = "unknown"
+            else:
+                if s["occupied"]:
+                    status = "occupied" 
+                    student_count += 1
+                else:
+                    status = "free"
+    return render_template("index.html", student_count=student_count, student_total=NUM_SPOTS)
 
 
 if __name__ == "__main__":
