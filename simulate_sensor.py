@@ -1,7 +1,13 @@
 #Simulates the Pi's parking sensor by POSTing to the backend.
-#Run app.py first and then run the following in a different terminal after to starting pings:
+#Run app.py first and then run the following in a different terminal after to start pings:
 #  export PARKING_API_KEY="change-me"      # must match the server
+
+#Then run either of the following commands in the terminal:
+
 #  python simulate_sensor.py               # random mode: all 5 spots flip randomly
+
+#           OR
+
 #  python simulate_sensor.py manual        # manual mode: type "<spot> occupied" or "<spot> open"
 
 import os
