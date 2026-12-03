@@ -83,6 +83,35 @@
                 font-weight: bold;
                 margin-bottom: .5rem;
             }
+
+            .parkingmap {
+                position: relative;
+                width: fit-content;
+                margin: 0 auto;
+            }
+            .map {
+                display: block;
+                height: 500px;
+                width: auto; 
+            }
+            .spaces {
+                position: absolute;
+                top: 7%;     
+                bottom: 7.5%; 
+                left: 25%;     
+                right: 25%;     
+                display: grid;
+                grid-template-rows: repeat(5, minmax(0, 1fr));
+                place-items: center;
+            }
+            .spaces img {
+                width: 60%;
+                height: auto;
+                max-width: 100%;
+                object-fit: contain;
+            }
+
+            .empty { visibility: hidden; }
             
         </style>
 </head>
@@ -93,6 +122,7 @@
         <h1>Example Parking</h1>
         <span class="site-name">SDSU Parking Detector</span>
     </header>
+
     <nav class="nav">
         <span class="nav-title">Lot Parking Information</span>
         <div class="lot-info">
@@ -109,6 +139,18 @@
         <a href="#p2">P2</a>
     </nav>
 
+    <main> 
+        <div class="parkingmap">
+            <img class="map" src="{{ url_for('static', filename='images/parkingmap.png') }}" alt="Parking map">
+            <div class="spaces">
+                {% for item in bool_list %}
+                    <img class="car {{ 'empty' if item != 1 else '' }}"
+                        src="{{ url_for('static', filename='images/car.png') }}"
+                        alt="Space {{ loop.index }}">
+                {% endfor %}
+            </div>  
+        </div>
+    </main>
     <script>
         const btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav');
         btn.onclick = () => {
@@ -116,5 +158,6 @@
             btn.textContent = nav.classList.contains('open') ? '✕' : '☰';
         };  
     </script>
+
 </body>
 </html>

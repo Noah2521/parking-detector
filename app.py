@@ -57,7 +57,9 @@ def index():
                     student_count += 1
                 else:
                     status = "free"
-    return render_template("index.html", student_count=student_count, student_total=NUM_SPOTS)
+    occupied_list = [info["occupied"] for info in spots.values()]
+    # pass in avail parking, total parking, and bool list for all parkings
+    return render_template("index.html", student_count=student_count, student_total=NUM_SPOTS, bool_list=occupied_list)
 
 
 if __name__ == "__main__":
