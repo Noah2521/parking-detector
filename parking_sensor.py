@@ -1,8 +1,13 @@
+import os
+import requests
 from gpiozero import DigitalInputDevice
 from datetime import datetime
 from pathlib import Path
 import csv
 from time import sleep
+
+API_URL = "http:localhost:8000/api/spots"
+API_KEY = os.environ.get("PARKING_API_KEY", "change-me")
 
 sensor = DigitalInputDevice(17)
 log_file = Path.home() / "parking-sensor" / "sensor_log.csv"
@@ -28,7 +33,19 @@ try:
                 writer.writerow([timestamp, status])
 
             last_status = status
-
+            
+            try:
+                response = requests.post(
+                    API_URL,
+                    json={"status": last_status},
+                    headers={"X-API-Key": API_KEY},
+                )
+            
+                response.raise_for_status()
+                
+            except requests.RequestException as e:
+                print(f"Error sending data to API: {e}", flush=True)
+                
         sleep(1)
 
 except KeyboardInterrupt:
