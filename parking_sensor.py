@@ -32,12 +32,12 @@ try:
                 writer = csv.writer(file)
                 writer.writerow([timestamp, status])
 
-            last_status = status
+            last_status = status == "OCCUPIED"
             
             try:
                 response = requests.post(
                     API_URL,
-                    json={"status": last_status},
+                    json={"occupied": last_status},
                     headers={"X-API-Key": API_KEY},
                 )
             
